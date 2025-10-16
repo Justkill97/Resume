@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Profit Calculator</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f4f6f8;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+    }
+    .calculator {
+      background: white;
+      padding: 20px 30px;
+      border-radius: 12px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    }
+    input {
+      width: 100%;
+      padding: 8px;
+      margin: 5px 0 10px 0;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+    }
+    button {
+      width: 100%;
+      padding: 10px;
+      border: none;
+      background-color: #28a745;
+      color: white;
+      border-radius: 6px;
+      font-size: 16px;
+      cursor: pointer;
+    }
+    button:hover {
+      background-color: #218838;
+    }
+    #result {
+      margin-top: 15px;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+  <div class="calculator">
+    <h2>💵 Profit Calculator</h2>
+    <label>Revenue ($):</label>
+    <input type="number" id="revenue" placeholder="Enter revenue">
+    <label>Expenses ($):</label>
+    <input type="number" id="expenses" placeholder="Enter expenses">
+    <button onclick="calculateProfit()">Calculate Profit</button>
+    <div id="result"></div>
+  </div>
+
+  <script>
+    function calculateProfit() {
+      const revenue = parseFloat(document.getElementById('revenue').value);
+      const expenses = parseFloat(document.getElementById('expenses').value);
+      const resultBox = document.getElementById('result');
+
+      if (isNaN(revenue) || isNaN(expenses)) {
+        resultBox.textContent = "Please enter valid numbers!";
+        resultBox.style.color = "red";
+        return;
+      }
+
+      const profit = revenue - expenses;
+      resultBox.textContent = `Profit: $${profit.toFixed(2)}`;
+      resultBox.style.color = profit >= 0 ? "green" : "red";
+    }
+  </script>
+</body>
+</html>
